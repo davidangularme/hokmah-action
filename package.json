@@ -1,0 +1,25 @@
+{
+  "name": "hokmah-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: AI-powered architectural impact analysis for pull requests, powered by mcp.hokmah.dev",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davidangularme/hokmah-action.git"
+  },
+  "keywords": [
+    "github-actions",
+    "hokmah",
+    "mcp",
+    "impact-analysis",
+    "architectural-memory",
+    "risk-score",
+    "pull-request"
+  ],
+  "author": "Catalyst AI Research",
+  "license": "MIT"
+}

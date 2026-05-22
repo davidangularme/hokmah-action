@@ -1,0 +1,53 @@
+name: "Hokmah — Architectural Impact Analysis"
+author: "Catalyst AI Research"
+description: "AI-powered impact analysis for pull requests. Risk score, affected files, related commits — powered by mcp.hokmah.dev"
+
+branding:
+  icon: zap
+  color: purple
+
+inputs:
+  hokmah_api_key:
+    description: "Optional Hokmah PRO API key. Not used by the analyze tool (FREE)."
+    required: false
+    default: ""
+  repo_url:
+    description: "GitHub repository URL to analyze."
+    required: false
+    default: "${{ github.server_url }}/${{ github.repository }}"
+  branch:
+    description: "Branch to analyze (PR head ref on pull_request events)."
+    required: false
+    default: "${{ github.head_ref || github.ref_name }}"
+  query:
+    description: "Natural-language description of the change."
+    required: false
+    default: "impact analysis for this pull request"
+  endpoint:
+    description: "Hokmah MCP endpoint (Streamable HTTP)."
+    required: false
+    default: "https://mcp.hokmah.dev/mcp"
+  post_comment:
+    description: "Post the analysis as a PR comment ('true' or 'false')."
+    required: false
+    default: "true"
+  timeout_ms:
+    description: "MCP request timeout in milliseconds."
+    required: false
+    default: "60000"
+  github_token:
+    description: "Token used to post the PR comment."
+    required: false
+    default: "${{ github.token }}"
+
+outputs:
+  risk_score:
+    description: "Numeric risk score in [0, 1], empty if the engine returned none."
+  affected_files:
+    description: "JSON array of file paths flagged as impacted."
+  summary:
+    description: "One-line human-readable summary."
+
+runs:
+  using: node20
+  main: src/index.js
